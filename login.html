@@ -1,0 +1,69 @@
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Student Awards</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js';
+    import { getAuth } from 'https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js';
+    import { getFirestore } from 'https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_AUTH_DOMAIN",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_STORAGE_BUCKET",
+      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    window.auth = getAuth(app);
+    window.db = getFirestore(app);
+  </script>
+  <script defer type="module" src="app.js"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <nav>
+      <div class="logo">Student Awards</div>
+      <ul>
+        <li><a href="index.html">Landing</a></li>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="admin.html" id="admin-link" style="display: none;">Admin Board</a></li>
+        <li><button id="logout-btn" style="display: none;" onclick="logout()">Logout</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Icon Bar -->
+  <!-- <aside class="icon-bar">
+    <a href="home.html" title="Home"><img src="home-icon.png" alt="Home Icon"></a>
+    <a href="categories.html" title="Voting Categories"><img src="vote-icon.png" alt="Vote Icon"></a>
+    <a href="admin.html" title="Admin" id="admin-icon" style="display: none;"><img src="admin-icon.png" alt="Admin Icon"></a>
+    <a href="#" title="Profile"><img src="profile-icon.png" alt="Profile Icon"></a>
+  </aside> -->
+
+  <!-- Main Content: Login -->
+  <main class="login">
+    <h2>Login to Vote</h2>
+    <input type="email" id="email" placeholder="Enter your email">
+    <input type="password" id="password" placeholder="Enter your password">
+    <button onclick="login()">Login</button>
+    <p>New here? <button onclick="toggleSignup()">Sign Up</button></p>
+    <div id="signup-form" style="display: none;">
+      <input type="text" id="displayName" placeholder="Display Name">
+      <button onclick="signup()">Create Account</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Student Awards</p>
+  </footer>
+</body>
+</html>
